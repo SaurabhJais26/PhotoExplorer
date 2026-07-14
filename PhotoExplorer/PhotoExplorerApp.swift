@@ -2,7 +2,7 @@
 //  PhotoExplorerApp.swift
 //  PhotoExplorer
 //
-//  Created by Abhya Singh on 13/07/26.
+//  Created by Saurabh Jaiswal on 13/07/26.
 //
 
 import SwiftUI
