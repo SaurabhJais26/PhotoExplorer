@@ -2,7 +2,12 @@
 //  APIConfiguration.swift
 //  PhotoExplorer
 //
-//  Created by Abhya Singh on 13/07/26.
+//  Created by Saurabh Jaiswal on 13/07/26.
 //
 
 import Foundation
+
+enum APIConfiguration {
+
+    static let baseURL = URL(string: "https://jsonplaceholder.typicode.com")!
+}
