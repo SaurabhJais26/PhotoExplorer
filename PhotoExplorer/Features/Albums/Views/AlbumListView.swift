@@ -9,10 +9,12 @@ import SwiftUI
 
 struct AlbumListView: View {
     
+    let container: AppContainer
     @State private var viewModel: AlbumViewModel
     @State private var searchText = ""
     
-    init(viewModel: AlbumViewModel) {
+    init(container: AppContainer, viewModel: AlbumViewModel) {
+        self.container = container
         _viewModel = State(initialValue: viewModel)
     }
     
@@ -80,7 +82,7 @@ struct AlbumListView: View {
             
             NavigationLink {
                 
-                Text("Album \(album.id)")
+                container.makePhotoGridView(album: album)
                 
             } label: {
                 
