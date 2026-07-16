@@ -23,13 +23,37 @@ struct PhotoGridView: View {
 
     var body: some View {
 
-        Text(album.title)
-            .navigationTitle("Photos")
-            .task {
-
+        Group {
+            switch viewModel.state {
+            case .initialLoading:
+                ProgressView()
+                
+            case .loaded:
+                Text("Loaded \(viewModel.photos.count) photos")
+                
+            case .failed(let message):
+                ErrorView(
+                    message: message,
+                    retryAction: {
+                        Task {
+                            await viewModel.loadPhotos(
+                                albumId: album.id
+                            )
+                        }
+                    }
+                )
+                
+            }
+        }
+        .navigationTitle("Photos")
+        .task {
+            
+            if viewModel.photos.isEmpty {
+                
                 await viewModel.loadPhotos(
                     albumId: album.id
                 )
             }
+        }
     }
 }

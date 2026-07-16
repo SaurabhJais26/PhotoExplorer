@@ -16,7 +16,12 @@ struct PhotoExplorerApp: App {
     var body: some Scene {
 
         WindowGroup {
-            container.makeAlbumListView()
+            AlbumListView(
+                viewModel: AlbumViewModel(
+                    service: container.albumService
+                ),
+                photoService: container.photoService
+            )
         }
     }
 }

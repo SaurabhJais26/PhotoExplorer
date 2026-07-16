@@ -9,13 +9,18 @@ import SwiftUI
 
 struct AlbumListView: View {
     
-    let container: AppContainer
-    @State private var viewModel: AlbumViewModel
+    
+    @State
+    private var viewModel: AlbumViewModel
+    private let photoService: PhotoServiceProtocol
+    
     @State private var searchText = ""
     
-    init(container: AppContainer, viewModel: AlbumViewModel) {
-        self.container = container
+    init(viewModel: AlbumViewModel,
+         photoService: PhotoServiceProtocol
+    ) {
         _viewModel = State(initialValue: viewModel)
+        self.photoService = photoService
     }
     
     private var filteredAlbums: [Album] {
@@ -82,7 +87,11 @@ struct AlbumListView: View {
             
             NavigationLink {
                 
-                container.makePhotoGridView(album: album)
+                PhotoGridView(
+                    viewModel: PhotoViewModel(
+                        service: photoService),
+                    album: album
+                )
                 
             } label: {
                 
