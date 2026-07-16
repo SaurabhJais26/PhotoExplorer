@@ -9,6 +9,9 @@ import SwiftUI
 
 @main
 struct PhotoExplorerApp: App {
+    
+    @State
+    private var container = AppContainer()
 
     var body: some Scene {
 
@@ -16,9 +19,7 @@ struct PhotoExplorerApp: App {
 
             AlbumListView(
                 viewModel: AlbumViewModel(
-                    service: AlbumService(
-                        client: URLSessionNetworkClient()
-                    )
+                    service: container.albumService
                 )
             )
         }
