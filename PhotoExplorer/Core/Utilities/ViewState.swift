@@ -9,7 +9,13 @@ import Foundation
 
 
 enum ViewState {
-    case loading
+
+    /// First launch
+    case initialLoading
+
+    /// Data successfully loaded
     case loaded
+
+    /// Something went wrong
     case failed(String)
 }

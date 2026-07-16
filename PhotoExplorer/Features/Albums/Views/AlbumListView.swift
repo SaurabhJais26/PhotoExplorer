@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  AlbumListView.swift
 //  PhotoExplorer
 //
 //  Created by Saurabh Jaiswal on 13/07/26.
@@ -8,22 +8,35 @@
 import SwiftUI
 
 struct AlbumListView: View {
-
+    
     @State private var viewModel: AlbumViewModel
-
+    @State private var searchText = ""
+    
     init(viewModel: AlbumViewModel) {
         _viewModel = State(initialValue: viewModel)
     }
-
+    
+    private var filteredAlbums: [Album] {
+        if searchText.isEmpty {
+            return viewModel.albums
+        }
+        return viewModel.albums.filter {
+            $0.title.localizedCaseInsensitiveContains(searchText)
+        }
+    }
+    
     var body: some View {
-
+        
         NavigationStack {
-
+            
             content
-                .navigationTitle("Albums")
+                .navigationTitle("Photo Explorer")
+                .navigationBarTitleDisplayMode(.large)
         }
         .task {
-            await viewModel.loadAlbums()
+            if viewModel.albums.isEmpty {
+                    await viewModel.loadAlbums()
+            }
         }
     }
     
@@ -31,15 +44,22 @@ struct AlbumListView: View {
     
     @ViewBuilder
     private var content: some View {
-
+        
         switch viewModel.state {
-
-        case .loading:
-            ProgressView("Loading Albums...")
-
+            
+        case .initialLoading:
+            VStack(spacing: 20) {
+                
+                ProgressView()
+                
+                Text("Fetching Albums...")
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            
         case .loaded:
             albumList
-
+            
         case .failed(let message):
             ErrorView(
                 message: message,
@@ -55,19 +75,26 @@ struct AlbumListView: View {
     
     
     private var albumList: some View {
-
-        List(viewModel.albums) { album in
-
-            VStack(alignment: .leading, spacing: 8) {
-
-                Text(album.title)
-                    .font(.headline)
-
-                Text("Album ID: \(album.id)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+        
+        List(filteredAlbums) { album in
+            
+            NavigationLink {
+                
+                Text("Album \(album.id)")
+                
+            } label: {
+                
+                AlbumRowView(album: album)
             }
         }
+        .listStyle(.plain)
+        .refreshable {
+            await viewModel.loadAlbums(refresh: true)
+        }
+        .searchable(
+            text: $searchText,
+            prompt: "Search Albums"
+        )
     }
 }
 
