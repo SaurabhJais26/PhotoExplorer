@@ -9,9 +9,18 @@ import SwiftUI
 
 @main
 struct PhotoExplorerApp: App {
+
     var body: some Scene {
+
         WindowGroup {
-            ContentView()
+
+            AlbumListView(
+                viewModel: AlbumViewModel(
+                    service: AlbumService(
+                        client: URLSessionNetworkClient()
+                    )
+                )
+            )
         }
     }
 }
