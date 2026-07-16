@@ -12,6 +12,11 @@ struct PhotoGridView: View {
     @State private var viewModel: PhotoViewModel
 
     let album: Album
+    
+    private let columns = [
+        GridItem(.flexible()),
+        GridItem(.flexible())
+    ]
 
     init(
         viewModel: PhotoViewModel,
@@ -29,7 +34,7 @@ struct PhotoGridView: View {
                 ProgressView()
                 
             case .loaded:
-                Text("Loaded \(viewModel.photos.count) photos")
+                photoGrid
                 
             case .failed(let message):
                 ErrorView(
@@ -46,6 +51,7 @@ struct PhotoGridView: View {
             }
         }
         .navigationTitle("Photos")
+        .navigationBarTitleDisplayMode(.inline)
         .task {
             
             if viewModel.photos.isEmpty {
@@ -54,6 +60,24 @@ struct PhotoGridView: View {
                     albumId: album.id
                 )
             }
+        }
+    }
+    
+    private var photoGrid: some View {
+
+        ScrollView {
+
+            LazyVGrid(
+                columns: columns,
+                spacing: 16
+            ) {
+
+                ForEach(viewModel.photos) { photo in
+
+                    PhotoCard(photo: photo)
+                }
+            }
+            .padding()
         }
     }
 }
